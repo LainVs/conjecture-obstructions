@@ -30,43 +30,5 @@ jobs:
       - name: Axiom audit
         run: lake env lean audit/Audit.lean
 
-      - name: Reject sorry / native_decide / custom axioms
-        run: |
-          # Strip block comments (/- ... -/) and line comments (-- ...) first,
-          # so that prose like "no sorry, no native_decide" in headers does not
-          # trip the check. Then look for real declarations only.
-          fail=0
-          for f in ConjectureObstructions/*.lean; do
-            python3 - "$f" <<'PY' || fail=1
-import re, sys
-path = sys.argv[1]
-src = open(path, encoding="utf-8").read()
-# remove nested block comments
-out, depth, i = [], 0, 0
-while i < len(src):
-    if src.startswith("/-", i):
-        depth += 1; i += 2; continue
-    if depth and src.startswith("-/", i):
-        depth -= 1; i += 2; continue
-    if depth:
-        i += 1; continue
-    out.append(src[i]); i += 1
-code = "".join(out)
-# strip line comments
-code = re.sub(r"--[^\n]*", "", code)
-bad = []
-for n, line in enumerate(code.splitlines(), 1):
-    if re.match(r"\s*(sorry|axiom|admit)\b", line) or re.search(r"(?<![_A-Za-z])native_decide\b", line):
-        bad.append((n, line.strip()))
-if bad:
-    print(f"{path}:")
-    for n, l in bad:
-        print(f"  line {n}: {l}")
-    sys.exit(1)
-PY
-          done
-          if [ "$fail" -ne 0 ]; then
-            echo "::error::Found sorry/axiom/admit/native_decide in code"
-            exit 1
-          fi
-          echo "clean: no sorry, no axiom, no native_decide"
+      - name: Reject sorry / axiom / admit / native_decide
+        run: python3 scripts/check_no_sorry.py
