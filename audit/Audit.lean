@@ -18,3 +18,6 @@ import ConjectureObstructions
 #print axioms ConjectureObstructions.GammaTheta.D14.difference_set_counts
 #print axioms ConjectureObstructions.GammaTheta.D14.SExp_length
 #print axioms ConjectureObstructions.GammaTheta.D14.reflection_self_inverse
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.not_dominates_compl_iff_common_nbr
+#print axioms ConjectureObstructions.GammaTheta.Graph.pair_iff
