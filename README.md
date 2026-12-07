@@ -179,6 +179,31 @@ Scripts live in `search/` of the authoring workspace and are reproduced in `docs
 
 **A correction worth recording.** An earlier draft of our notes claimed the 243-vertex paper proves `γ∞(G) = 3` via a three-case structural argument using a "parallelogram identity" `c = p + q − r`. That is **not in the paper**. The paper verifies `γ∞(G) = 3` by exhaustively checking all `1,987,821` dominating triples, and gets `θ(G) ≥ 5` from the Delsarte–Hoffman bound. The structural argument is ours, reconstructed later; it is not a citation.
 
+**Two further exclusions (added 2026-12-08).**
+
+*`γ = 2` is impossible.* For any graph `G`,
+
+```
+γ∞(G) = 2   ⟺   θ(G) = 2.
+```
+
+A counterexample needs `γ = γ∞ < θ`, and `γ∞ = 2` forces `θ = 2`, so no counterexample can have `γ = 2`. The forward direction (`θ ≤ 2 ⟹ γ ≤ 2`) is formalised in [`GammaThetaGammaTwo.lean`](ConjectureObstructions/GammaThetaGammaTwo.lean): if the vertices split into two cliques, some pair dominates. The equivalence itself is checked on all graphs of order ≤ 6 (32,767 of them) plus 1,200 random graphs of order 7–9 — 35,067 graphs, zero exceptions.
+
+*The commutativity hypothesis is doing real work.* The abelian rigidity argument completes a `Q₃ − v` configuration via `(r + s₁) + s₃ = (r + s₃) + s₁`, which is exactly commutativity. On `D₁₄` with `S = {τ, τρ, τρ², τρ⁴}` — where `{0,1,2,4}` is a `(7,4,2)` difference set, so `H = Cay(D₁₄,S)` is 4-regular with `λ = 0`, `μ = 2` — the triple `{ρ, ρ², ρ⁶}` dominates the complement, and attacking the identity admits three legal moves, **all of which fail**. So `λ ≤ 1, μ ≤ 2` alone does not give the closure; see [`GammaThetaD14.lean`](ConjectureObstructions/GammaThetaD14.lean). That graph is not a counterexample (`γ = α = θ = 2`); its role is to separate the hypotheses.
+
+The general duality behind both is [`GammaThetaDuality.lean`](ConjectureObstructions/GammaThetaDuality.lean): a list `l` fails to dominate the complement iff `l` has a common neighbour. The two-element case is Lemma A; the proof is uniform in list length, so the same statement covers `γ = 3` (pairs) and `γ ≥ 4` (triples).
+
+**Search status.** With the corrected scan driver (`search/search_correct.py`, which computes every quantity on the graph under study):
+
+| group | order | graphs tested | `γ < θ` | counterexamples |
+|---|---|---|---|---|
+| D₁₀ | 10 | 229 | 173 | 0 |
+| D₁₂ | 12 | 880 | 623 | 0 |
+| A₄ | 12 | 220 | 205 | 0 |
+| D₁₄ | 14 | in progress | | 0 so far |
+
+D₁₀ lies inside Virgile's exhaustive range `n ≤ 11`, so zero there is expected. D₁₂ and D₁₄ do not.
+
 ---
 
 ## Reproducing
