@@ -3,3 +3,10 @@ import ConjectureObstructions
 #print axioms ConjectureObstructions.Erdos881.erdos881_counterexample_obstruction
 #print axioms ConjectureObstructions.Erdos881Dilation.erdos881_dilation_lift
 #print axioms ConjectureObstructions.Erdos881Dilation.dilated_isMinimalAsympBasis
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.pair_dominates_compl_iff
+#print axioms ConjectureObstructions.GammaTheta.Graph.not_pair_dominates_compl
+#print axioms ConjectureObstructions.GammaTheta.admissible_below_243
+#print axioms ConjectureObstructions.GammaTheta.admissible_below_243_final
+#print axioms ConjectureObstructions.GammaTheta.first_open_candidate
+#print axioms ConjectureObstructions.GammaTheta.v33_fails_multiplicity

@@ -8,6 +8,8 @@ It collects a different kind of result: the **necessary condition** that any pro
 
 The value of such a lemma is that it **shrinks the search space** and makes its own failure mode explicit. That is what distinguishes it from an unverified claim, and also from a formalization of something already known.
 
+**Sibling repository:** [open-conjectures-lean4](https://github.com/LainVs/open-conjectures-lean4) holds self-contained formalizations of structural reductions and sharpness results across several conjectures (graph theory, number theory, combinatorial games, quantum information). This repository holds the narrower, harder case: results aimed at a single open problem's *live frontier*, where the honest question is not "can it be formalized" but "does this step actually move the boundary".
+
 ---
 
 ## Why this category exists
@@ -111,6 +113,71 @@ theorem erdos881_dilation_lift {A : Nat → Prop} {k d : Nat}
 
 **Verification note.** Both files compile standalone in a few seconds and were independently checked by compiling outside the authoring environment. The minimality core (`dilated_isMinimalAsympBasis`) depends on only `propext` and `Quot.sound` — it is fully constructive, without `Classical.choice`.
 
+
+---
+
+### 3. Eternal domination γ–θ conjecture — abelian Cayley rigidity
+
+| | |
+|---|---|
+| Source | [arXiv:2609.11500](https://arxiv.org/abs/2609.11500) |
+| Status checked | **2026-12-08** |
+| Files | [`GammaThetaRigidity.lean`](ConjectureObstructions/GammaThetaRigidity.lean), [`GammaThetaParams.lean`](ConjectureObstructions/GammaThetaParams.lean) |
+| Axioms | `propext`, `Quot.sound` (`Classical.choice` only in Lemma A) |
+| Lines | 125 + 140 |
+
+**The conjecture.** For every graph `G`, if `γ(G) = γ∞(G)` then `γ(G) = θ(G)`.
+
+Because `γ ≤ α ≤ γ∞ ≤ θ` (Burger et al.), any counterexample satisfies `γ = α = γ∞ < θ`.
+
+**Current status of the problem.**
+
+| | |
+|---|---|
+| perfect graphs, triangle-free, `Δ ≤ 3`, planar | **true** (Taletskii, [arXiv:2412.20120](https://arxiv.org/abs/2412.20120)) |
+| general graphs | **false** — 243 vertices (Adamczewski–Klostermeyer, 2026-09-10) |
+| smallest counterexample | **open** — the authors' own question |
+
+The known counterexample is `G = Ḣ` where `H` is the Berlekamp–van Lint–Seidel graph `SRG(243,22,1,2)`, built from the ternary Golay code, with `γ(G) = γ∞(G) = 3 < θ(G)`.
+
+**What we prove.** Lemma A: for any graph `H`, a pair `{a,b}` dominates `Ḣ` if and only if `a` and `b` have **no** common neighbour in `H`.
+
+```lean
+theorem pair_dominates_compl_iff (G : Graph V) (a b : V) :
+    (G.compl).Dominates (fun x => x = a ∨ x = b) ↔
+      ¬ ∃ w : V, G.adj a w ∧ G.adj b w
+```
+
+From it, the arithmetic core of a rigidity result: if a counterexample's complement is an **abelian Cayley** graph and has `γ ≥ 3`, then that complement must be `SRG(v,k,1,2)`; and below 243 vertices the only admissible orders are `3, 9, 33, 99`, of which `33` fails the eigenvalue-multiplicity integrality condition.
+
+```lean
+theorem first_open_candidate (t v : Nat) (hv : twoVOfT t = 2 * v)
+    (hlt : v < 243) (h33 : v ≠ 33) (h3 : v ≠ 3) (h9 : v ≠ 9) :
+    v = 99
+```
+
+**Why this shrinks the search.** `SRG(99,14,1,2)` is **Conway's 99-graph problem**, open since Conway offered $1000 for it. So the abelian Cayley route to a smaller counterexample has exactly one undecided target below 243, and it is a famous open problem in its own right.
+
+**What it does not prove.** This is the important part.
+
+- It does **not** find a smaller counterexample.
+- It does **not** settle Conway's problem. In fact `SRG(99,14,1,2)` has **no abelian Cayley realisation** — all abelian groups of order 99 (`Z₉×Z₁₁`, `Z₃×Z₃×Z₁₁`) were enumerated with `2S = S`, and all 54 candidate connection sets fail `λ = 1, μ = 2`. So if Conway's graph exists it is outside this theorem's scope.
+- The full rigidity theorem (the involution / `2S = S` step) is **verified computationally but not yet formalised**. That step needs finite-set cardinality and an involution fixed-point lemma, which requires Mathlib; this repository deliberately does not depend on Mathlib. Formalising it is the next step, not a completed claim.
+
+**Verification performed.**
+
+| claim | method | result |
+|---|---|---|
+| Lemma A | 300 random graphs, every pair | 0 mismatches |
+| rigidity `λ≤1, μ≤2, γ≥3 ⟹ SRG(1,2)` | all abelian Cayley graphs, order ≤ 26 | 7 instances, 0 violations |
+| admissible orders | exhaustive integer search | `3, 9, 99, 243, 6273, 494019` — matches Petro–Phillips ([arXiv:2502.17845](https://arxiv.org/abs/2502.17845)) and Baker ([arXiv:2610.22299](https://arxiv.org/abs/2610.22299)) |
+| `v = 33` excluded | multiplicity integrality | `−16/5 ∉ ℤ` |
+| `v = 99` has no abelian Cayley realisation | all abelian groups, `2S = S` | 54 candidates, 0 realisations |
+| circulants `n = 4..32` | exact `γ, α, θ, γ∞` | 359 graphs, 0 counterexamples |
+
+Scripts live in `search/` of the authoring workspace and are reproduced in `docs/` of the project; the Lean side is self-contained.
+
+**A correction worth recording.** An earlier draft of our notes claimed the 243-vertex paper proves `γ∞(G) = 3` via a three-case structural argument using a "parallelogram identity" `c = p + q − r`. That is **not in the paper**. The paper verifies `γ∞(G) = 3` by exhaustively checking all `1,987,821` dominating triples, and gets `θ(G) ≥ 5` from the Delsarte–Hoffman bound. The structural argument is ours, reconstructed later; it is not a citation.
 
 ---
 
