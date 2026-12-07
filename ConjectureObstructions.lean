@@ -2,3 +2,5 @@ import ConjectureObstructions.Erdos881
 import ConjectureObstructions.Erdos881Dilation
 import ConjectureObstructions.GammaThetaRigidity
 import ConjectureObstructions.GammaThetaParams
+import ConjectureObstructions.GammaThetaWhyGamma3
+import ConjectureObstructions.GammaThetaD14

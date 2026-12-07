@@ -10,3 +10,11 @@ import ConjectureObstructions
 #print axioms ConjectureObstructions.GammaTheta.admissible_below_243_final
 #print axioms ConjectureObstructions.GammaTheta.first_open_candidate
 #print axioms ConjectureObstructions.GammaTheta.v33_fails_multiplicity
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.pair_dominates_of_no_common
+#print axioms ConjectureObstructions.GammaTheta.Graph.gamma_compl_le_two_of_no_common
+#print axioms ConjectureObstructions.GammaTheta.Graph.every_pair_common_of_gamma_ge_three
+
+#print axioms ConjectureObstructions.GammaTheta.D14.difference_set_counts
+#print axioms ConjectureObstructions.GammaTheta.D14.SExp_length
+#print axioms ConjectureObstructions.GammaTheta.D14.reflection_self_inverse
