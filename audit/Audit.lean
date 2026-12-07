@@ -21,3 +21,5 @@ import ConjectureObstructions
 
 #print axioms ConjectureObstructions.GammaTheta.Graph.not_dominates_compl_iff_common_nbr
 #print axioms ConjectureObstructions.GammaTheta.Graph.pair_iff
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.pair_dominates_of_two_cliques

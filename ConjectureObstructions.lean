@@ -5,3 +5,4 @@ import ConjectureObstructions.GammaThetaParams
 import ConjectureObstructions.GammaThetaWhyGamma3
 import ConjectureObstructions.GammaThetaD14
 import ConjectureObstructions.GammaThetaDuality
+import ConjectureObstructions.GammaThetaGammaTwo
