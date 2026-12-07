@@ -1,0 +1,7 @@
+name = "conjecture_obstructions"
+version = "0.1.0"
+keywords = ["mathematics", "formal-verification", "lean4", "erdos-problems"]
+defaultTargets = ["ConjectureObstructions"]
+
+[[lean_lib]]
+name = "ConjectureObstructions"

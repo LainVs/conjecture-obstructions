@@ -1,0 +1,5 @@
+import ConjectureObstructions
+
+#print axioms ConjectureObstructions.Erdos881.erdos881_counterexample_obstruction
+#print axioms ConjectureObstructions.Erdos881Dilation.erdos881_dilation_lift
+#print axioms ConjectureObstructions.Erdos881Dilation.dilated_isMinimalAsympBasis
