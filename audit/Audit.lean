@@ -26,3 +26,7 @@ import ConjectureObstructions
 
 #print axioms ConjectureObstructions.GammaTheta.Graph.hasIndependentTriple_iff_compl_triangle
 #print axioms ConjectureObstructions.GammaTheta.Graph.no_independent_triple_iff_no_compl_triangle
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.no_edge_across_split
+#print axioms ConjectureObstructions.GammaTheta.Graph.dominated_within_side
+#print axioms ConjectureObstructions.GammaTheta.Graph.dominating_meets_both_sides

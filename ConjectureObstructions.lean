@@ -7,3 +7,4 @@ import ConjectureObstructions.GammaThetaD14
 import ConjectureObstructions.GammaThetaDuality
 import ConjectureObstructions.GammaThetaGammaTwo
 import ConjectureObstructions.GammaThetaAlphaTwo
+import ConjectureObstructions.GammaThetaConnected
