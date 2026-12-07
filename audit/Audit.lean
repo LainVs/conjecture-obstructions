@@ -23,3 +23,6 @@ import ConjectureObstructions
 #print axioms ConjectureObstructions.GammaTheta.Graph.pair_iff
 
 #print axioms ConjectureObstructions.GammaTheta.Graph.pair_dominates_of_two_cliques
+
+#print axioms ConjectureObstructions.GammaTheta.Graph.hasIndependentTriple_iff_compl_triangle
+#print axioms ConjectureObstructions.GammaTheta.Graph.no_independent_triple_iff_no_compl_triangle
