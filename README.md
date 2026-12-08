@@ -162,7 +162,23 @@ theorem first_open_candidate (t v : Nat) (hv : twoVOfT t = 2 * v)
 
 - It does **not** find a smaller counterexample.
 - It does **not** settle Conway's problem. In fact `SRG(99,14,1,2)` has **no abelian Cayley realisation** — all abelian groups of order 99 (`Z₉×Z₁₁`, `Z₃×Z₃×Z₁₁`) were enumerated with `2S = S`, and all 54 candidate connection sets fail `λ = 1, μ = 2`. So if Conway's graph exists it is outside this theorem's scope.
-- The full rigidity theorem (the involution / `2S = S` step) is **verified computationally but not yet formalised**. That step needs finite-set cardinality and an involution fixed-point lemma, which requires Mathlib; this repository deliberately does not depend on Mathlib. Formalising it is the next step, not a completed claim.
+- The full rigidity theorem (the involution / `2S = S` step) was, at the time this
+  entry was written, only verified computationally. It has since been formalised in
+  the sibling repository [`rigidity-lean`](https://github.com/LainVs/rigidity-lean),
+  which depends on Mathlib — so the no-Mathlib discipline of *this* repository is
+  preserved while the gap is closed elsewhere. See also the provenance note below.
+
+**Provenance of the rigidity theorem.** The rigidity argument (`λ ≤ 1`, `μ ≤ 2`,
+pair-common-neighbour `⟹ SRG(v,k,1,2)`) is **not our discovery** — it is the
+local-parameter rigidity step from Petro–Phillips
+([arXiv:2502.17845](https://arxiv.org/abs/2502.17845)) and the 243-vertex paper
+([arXiv:2609.11500](https://arxiv.org/abs/2609.11500)). What lives here is the
+*original* part: the `γ ≥ 3 ⟺ pair-common-neighbour` equivalence (Lemma A,
+`GammaThetaRigidity.lean`), the admissible-order arithmetic and the `v = 33`
+eigenvalue integrality exclusion, and the exhaustive negative results
+(`v = 99` has no abelian Cayley realisation; `γ = 2` is impossible). The rigidity
+theorem itself is only *consumed*, not claimed, here — which is exactly why it was
+moved to a separate Mathlib repo rather than resting against rule 4 below.
 
 **Verification performed.**
 
